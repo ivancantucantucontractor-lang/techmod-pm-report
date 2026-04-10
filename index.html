@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechMod PM Executive Report · FY26</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0f1f3d;
+      --navy-mid: #1a3057;
+      --blue:     #1d4ed8;
+      --blue-lt:  #3b82f6;
+      --green:    #16a34a;
+      --green-lt: #dcfce7;
+      --amber:    #d97706;
+      --amber-lt: #fef3c7;
+      --sky:      #0369a1;
+      --sky-lt:   #e0f2fe;
+      --red:      #dc2626;
+      --red-lt:   #fee2e2;
+      --slate:    #475569;
+      --slate-lt: #f1f5f9;
+      --text:     #0f172a;
+      --muted:    #64748b;
+      --border:   #e2e8f0;
+      --white:    #ffffff;
+      --bg:       #f8fafc;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────── */
+    .report-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: white;
+      padding: 36px 48px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .report-header::after {
+      content: '';
+      position: absolute;
+      right: -60px; top: -80px;
+      width: 320px; height: 320px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .report-header::before {
+      content: '';
+      position: absolute;
+      right: 80px; bottom: -100px;
+      width: 220px; height: 220px;
+      background: rgba(59,130,246,0.08);
+      border-radius: 50%;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,0.2);
+      border: 1px solid rgba(59,130,246,0.35);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 14px;
+    }
+    .header-badge span { width: 6px; height: 6px; background: #3b82f6; border-radius: 50%; display: inline-block; }
+    .report-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .report-subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 400;
+    }
+    .header-meta {
+      text-align: right;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 2;
+    }
+    .header-meta strong { color: white; font-weight: 600; }
+
+    /* ─── MAIN CONTAINER ─────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+
+    /* ─── KPI CARDS ─────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin: -24px 0 32px;
+      position: relative;
+      z-index: 10;
+    }
+    .kpi-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 24px rgba(15,31,61,0.10);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-value { font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+
+    /* ─── SECTION HEADER ─────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 36px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ─── INITIATIVE CARD ─────────────────────────────── */
+    .initiative-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15,31,61,0.06);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .initiative-header {
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, #fafbff, white);
+    }
+    .ini-left { display: flex; align-items: flex-start; gap: 16px; }
+    .ini-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .ini-icon.blue   { background: #eff6ff; }
+    .ini-icon.green  { background: #f0fdf4; }
+    .ini-icon.purple { background: #faf5ff; }
+    .ini-icon.amber  { background: #fffbeb; }
+    .ini-name { font-size: 16px; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .ini-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .ini-ini-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--slate-lt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-right: 8px;
+    }
+    .ini-stats {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .ini-stat { text-align: center; }
+    .ini-stat-val { font-size: 22px; font-weight: 800; line-height: 1; }
+    .ini-stat-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-top: 3px; }
+    .ini-progress-wrap { padding: 12px 24px; background: #fafbff; border-bottom: 1px solid var(--border); }
+    .progress-bar-bg {
+      height: 6px; background: #e9eef5; border-radius: 99px; overflow: hidden;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: 99px;
+      background: linear-gradient(to right, var(--blue), var(--blue-lt));
+      transition: width 0.4s ease;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-info strong { color: var(--text); font-weight: 600; }
+
+    /* ─── MILESTONE TABLE ────────────────────────────── */
+    .milestone-table { width: 100%; border-collapse: collapse; }
+    .milestone-table thead tr {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .milestone-table th {
+      padding: 10px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      text-align: left;
+    }
+    .milestone-table th:last-child { text-align: center; }
+    .milestone-table tbody tr {
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.15s;
+    }
+    .milestone-table tbody tr:hover { background: #fafbff; }
+    .milestone-table tbody tr:last-child { border-bottom: none; }
+    .milestone-table td { padding: 13px 16px; vertical-align: middle; }
+
+    .jira-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600;
+      color: var(--blue); text-decoration: none;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      border-radius: 6px; padding: 3px 8px;
+      white-space: nowrap;
+    }
+    .jira-link:hover { background: #dbeafe; }
+
+    .milestone-name { font-size: 13px; font-weight: 500; color: var(--text); }
+    .milestone-desc { font-size: 11px; color: var(--muted); margin-top: 2px; max-width: 320px; }
+
+    /* Status badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 20px; padding: 3px 10px;
+      font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .badge-done    { background: var(--green-lt);  color: #15803d; }
+    .badge-done .badge-dot { background: var(--green); }
+    .badge-progress { background: var(--sky-lt); color: var(--sky); }
+    .badge-progress .badge-dot { background: #0284c7; }
+    .badge-pending { background: var(--amber-lt); color: var(--amber); }
+    .badge-pending .badge-dot { background: var(--amber); }
+    .badge-canceled { background: #f3f4f6; color: #6b7280; }
+    .badge-canceled .badge-dot { background: #9ca3af; }
+    .badge-notstarted { background: #f8fafc; color: var(--muted); border: 1px solid var(--border); }
+    .badge-notstarted .badge-dot { background: #cbd5e1; }
+
+    .date-cell { font-size: 12px; color: var(--text); white-space: nowrap; }
+    .date-cell.muted { color: var(--muted); }
+
+    /* PM metric chip */
+    .metric-chip {
+      display: inline-block;
+      font-size: 11px; font-weight: 700;
+      border-radius: 6px; padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .metric-on   { background: var(--green-lt); color: #15803d; }
+    .metric-late { background: var(--red-lt); color: var(--red); }
+    .metric-early{ background: var(--sky-lt); color: var(--sky); }
+    .metric-na   { background: var(--slate-lt); color: var(--muted); }
+
+    /* ─── BENEFITS TAGS ─────────────────────────────── */
+    .benefit-tag {
+      display: inline-block;
+      font-size: 10px; font-weight: 600;
+      border-radius: 4px; padding: 2px 6px;
+      margin: 2px 2px 2px 0;
+      background: #eff6ff; color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    .report-footer {
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-source { display: flex; align-items: center; gap: 8px; }
+    .footer-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(3,1fr); }
+      .report-header { padding: 24px 20px; }
+      .container { padding: 0 12px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ HEADER -->
+<div class="report-header">
+  <div class="container" style="padding-top:0;padding-bottom:0;">
+    <div class="header-top">
+      <div>
+        <div class="header-badge"><span></span> Live · Jira-sourced</div>
+        <div class="report-title">TechMod PM Tracker</div>
+        <div class="report-subtitle">Consumer · Enhanced Web Experience &nbsp;·&nbsp; FY26</div>
+      </div>
+      <div class="header-meta">
+        <div>Boards &nbsp;<strong>TCWP #1158 &nbsp;·&nbsp; TUPN #1157</strong></div>
+        <div>Generated &nbsp;<strong id="gen-date"></strong></div>
+        <div>Fiscal Year &nbsp;<strong>FY26</strong></div>
+        <div style="margin-top:6px">
+          <a href="https://moveinc.atlassian.net/jira/software/c/projects/TCWP/boards/1158" target="_blank" style="color:#60a5fa;text-decoration:none;font-size:11px;margin-right:12px;">↗ TCWP Board</a>
+          <a href="https://moveinc.atlassian.net/jira/software/c/projects/TUPN/boards/1157" target="_blank" style="color:#60a5fa;text-decoration:none;font-size:11px;">↗ TUPN Board</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════════════════════════════════════════════ KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Milestones</div>
+      <div class="kpi-value" style="color:var(--navy)">33</div>
+      <div class="kpi-sub">Across 4 initiatives</div>
+      <div class="kpi-dot" style="background:var(--navy)"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Completed</div>
+      <div class="kpi-value" style="color:var(--green)">17</div>
+      <div class="kpi-sub">52% of total</div>
+      <div class="kpi-dot" style="background:var(--green)"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">In Progress</div>
+      <div class="kpi-value" style="color:var(--sky)">10</div>
+      <div class="kpi-sub">30% of total</div>
+      <div class="kpi-dot" style="background:var(--sky)"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Not Started</div>
+      <div class="kpi-value" style="color:var(--amber)">2</div>
+      <div class="kpi-sub">Pending approval</div>
+      <div class="kpi-dot" style="background:var(--amber)"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Canceled</div>
+      <div class="kpi-value" style="color:#9ca3af">4</div>
+      <div class="kpi-sub">Scope changes</div>
+      <div class="kpi-dot" style="background:#9ca3af"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ INITIATIVES -->
+  <div class="section-label">Initiatives &amp; Milestones</div>
+
+  <!-- ──────────────────────────────────────────────────
+       INITIATIVE 1: RCS Consumer – Migration to Paved Path
+  ──────────────────────────────────────────────────────── -->
+  <div class="initiative-card">
+    <div class="initiative-header">
+      <div class="ini-left">
+        <div class="ini-icon blue">🚀</div>
+        <div>
+          <div style="margin-bottom:4px">
+            <span class="ini-ini-tag">INI-1012</span>
+          </div>
+          <div class="ini-name">Real Choice Selling Consumer — Migration to Paved Path</div>
+          <div class="ini-meta">Frontend → rdc-web-island &nbsp;·&nbsp; Backend APIs → rcs-subgraph &nbsp;·&nbsp; Projects: TUPN</div>
+        </div>
+      </div>
+      <div class="ini-stats">
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--green)">2</div>
+          <div class="ini-stat-lbl">Done</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--sky)">6</div>
+          <div class="ini-stat-lbl">In Progress</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--amber)">1</div>
+          <div class="ini-stat-lbl">Pending</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--navy)">9</div>
+          <div class="ini-stat-lbl">Total</div>
+        </div>
+      </div>
+    </div>
+    <div class="ini-progress-wrap">
+      <div class="progress-info">
+        <span><strong>22%</strong> complete (2 of 9 milestones)</span>
+        <span>Next due: <strong>Apr 14, 2026</strong> · RCS Homepage SEM Landing</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:22%"></div></div>
+    </div>
+    <table class="milestone-table">
+      <thead>
+        <tr>
+          <th style="width:100px">Jira</th>
+          <th>Milestone</th>
+          <th>Status</th>
+          <th>Est. Comp Date</th>
+          <th>Actual / Resolved</th>
+          <th style="text-align:center">PM Metric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1150" target="_blank">↗ TUPN-1150</a></td>
+          <td><div class="milestone-name">RCS Home Value Estimator</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Jan 29, 2026</td>
+          <td class="date-cell">Jan 29, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (0d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1079" target="_blank">↗ TUPN-1079</a></td>
+          <td><div class="milestone-name">RCS Homepage / BuySell3 Migration</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Apr 7, 2026</td>
+          <td class="date-cell">Apr 7, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (0d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1125" target="_blank">↗ TUPN-1125</a></td>
+          <td><div class="milestone-name">RCS Homepage SEM Landing</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">Apr 14, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1081" target="_blank">↗ TUPN-1081</a></td>
+          <td><div class="milestone-name">RCS Questionnaire Pages Migration</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">May 27, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1084" target="_blank">↗ TUPN-1084</a></td>
+          <td><div class="milestone-name">RCS How It Works / Top Real Estate Agents</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">Apr 29, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1126" target="_blank">↗ TUPN-1126</a></td>
+          <td><div class="milestone-name">RCS Proposal Dashboard</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">Jun 15, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1151" target="_blank">↗ TUPN-1151</a></td>
+          <td><div class="milestone-name">RCS Proposal List Page</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-pending"><span class="badge-dot"></span>Not Started</span></td>
+          <td class="date-cell">Jun 15, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1152" target="_blank">↗ TUPN-1152</a></td>
+          <td><div class="milestone-name">RCS Proposal Details Page</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">Jun 15, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-1153" target="_blank">↗ TUPN-1153</a></td>
+          <td><div class="milestone-name">RCS Accounts</div><div class="milestone-desc">Frontend on rdc-web-island, Backend APIs on rcs-subgraph</div></td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">Jun 15, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       INITIATIVE 2: Technical Enhancements of RDC Web Platform
+  ──────────────────────────────────────────────────────── -->
+  <div class="initiative-card">
+    <div class="initiative-header">
+      <div class="ini-left">
+        <div class="ini-icon green">⚙️</div>
+        <div>
+          <div style="margin-bottom:4px">
+            <span class="ini-ini-tag">INI-1014</span>
+          </div>
+          <div class="ini-name">Technical Enhancements of RDC Web Platform</div>
+          <div class="ini-meta">Code quality, E2E automation, performance, release management &nbsp;·&nbsp; Projects: TCWP</div>
+        </div>
+      </div>
+      <div class="ini-stats">
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--green)">8</div>
+          <div class="ini-stat-lbl">Done</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--sky)">4</div>
+          <div class="ini-stat-lbl">In Progress</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--amber)">1</div>
+          <div class="ini-stat-lbl">Pending</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--navy)">13</div>
+          <div class="ini-stat-lbl">Total</div>
+        </div>
+      </div>
+    </div>
+    <div class="ini-progress-wrap">
+      <div class="progress-info">
+        <span><strong>62%</strong> complete (8 of 13 milestones)</span>
+        <span>Next due: <strong>May 17, 2026</strong> · Unified Release Mgmt, Sitespeed.io Phase 2, Island E2E</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:62%"></div></div>
+    </div>
+    <table class="milestone-table">
+      <thead>
+        <tr>
+          <th style="width:100px">Jira</th>
+          <th>Milestone</th>
+          <th>Status</th>
+          <th>Est. Comp Date</th>
+          <th>Actual / Resolved</th>
+          <th style="text-align:center">PM Metric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-663" target="_blank">↗ TCWP-663</a></td>
+          <td>
+            <div class="milestone-name">Automating New Relic Dashboard Creation &amp; ID Mgmt</div>
+            <div class="milestone-desc">Script integration · YAML auto-generated · Dashboards auto-created</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Jan 28, 2026</td>
+          <td class="date-cell">Feb 11, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-late">+10d Late</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-671" target="_blank">↗ TCWP-671</a></td>
+          <td>
+            <div class="milestone-name">Core Web Quality Enhancements — Code Quality</div>
+            <div class="milestone-desc">SonarQube improved · Unit Tests ≥80% · Storybook fixes</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Oct 30, 2025</td>
+          <td class="date-cell">Oct 31, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (+1d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1160" target="_blank">↗ TCWP-1160</a></td>
+          <td>
+            <div class="milestone-name">Core Web Quality Enhancements — E2E Automation</div>
+            <div class="milestone-desc">Alpha E2E on merges · Scheduled runs · Pipeline optimizations</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Nov 19, 2025</td>
+          <td class="date-cell">Oct 31, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-early">−13d Early</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1455" target="_blank">↗ TCWP-1455</a></td>
+          <td>
+            <div class="milestone-name">Core Web Quality Enhancements — Performance</div>
+            <div class="milestone-desc">RDC Storybook migrated Webpack → Vite</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Dec 30, 2025</td>
+          <td class="date-cell">Jan 6, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (+5d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1119" target="_blank">↗ TCWP-1119</a></td>
+          <td>
+            <div class="milestone-name">Core Web Quality Enhancements — Tech Debt</div>
+            <div class="milestone-desc">RDC Core → Artifactory v7 · Doberman → Sitespeed.io</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Nov 4, 2025</td>
+          <td class="date-cell">Oct 31, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-early">−2d Early</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1341" target="_blank">↗ TCWP-1341</a></td>
+          <td>
+            <div class="milestone-name">RDC Tracking Improvements</div>
+            <div class="milestone-desc">≥80% unit test coverage · TypeScript migration · README updated</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Nov 28, 2025</td>
+          <td class="date-cell">Nov 18, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-early">−8d Early</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1306" target="_blank">↗ TCWP-1306</a></td>
+          <td>
+            <div class="milestone-name">Critical Path Migration to MFE Repos</div>
+            <div class="milestone-desc">SRP Migration · SEO Migration</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Dec 17, 2025</td>
+          <td class="date-cell">Dec 12, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-early">−3d Early</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1566" target="_blank">↗ TCWP-1566</a></td>
+          <td>
+            <div class="milestone-name">Test Coverage for AI &amp; SRP Increased ≥80%</div>
+            <div class="milestone-desc">Automated tests for AI &amp; SRP · XRay/CircleCI integration</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Jan 29, 2026</td>
+          <td class="date-cell">Jan 29, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (0d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1474" target="_blank">↗ TCWP-1474</a></td>
+          <td>
+            <div class="milestone-name">Unified Release Management Automation</div>
+            <div class="milestone-desc">Automated end-to-end release workflow (URMF)</div>
+          </td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">Apr 30, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1488" target="_blank">↗ TCWP-1488</a></td>
+          <td>
+            <div class="milestone-name">Sitespeed.io Phase 2</div>
+            <div class="milestone-desc">SpeedCurve integration · Expanded performance monitoring</div>
+          </td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">May 15, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1689" target="_blank">↗ TCWP-1689</a></td>
+          <td>
+            <div class="milestone-name">Island E2E Workflow Optimizations</div>
+            <div class="milestone-desc">Enhanced E2E workflow stability across scenarios</div>
+          </td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">May 18, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1747" target="_blank">↗ TCWP-1747</a></td>
+          <td>
+            <div class="milestone-name">RDC Core Sandbox</div>
+            <div class="milestone-desc">Setup RDC Core Sandbox environment</div>
+          </td>
+          <td><span class="badge badge-pending"><span class="badge-dot"></span>Not Started</span></td>
+          <td class="date-cell">May 15, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1713" target="_blank">↗ TCWP-1713</a></td>
+          <td>
+            <div class="milestone-name">New Homes Media Test Coverage Increase</div>
+            <div class="milestone-desc">Increase test coverage for New Homes Media</div>
+          </td>
+          <td><span class="badge badge-progress"><span class="badge-dot"></span>In Progress</span></td>
+          <td class="date-cell">May 29, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">Pending</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       INITIATIVE 3: Build & Leverage RCS Consumer Microservice
+  ──────────────────────────────────────────────────────── -->
+  <div class="initiative-card">
+    <div class="initiative-header">
+      <div class="ini-left">
+        <div class="ini-icon purple">🔧</div>
+        <div>
+          <div style="margin-bottom:4px">
+            <span class="ini-ini-tag">INI-1012</span>
+          </div>
+          <div class="ini-name">Build and Leverage RCS Consumer Microservice</div>
+          <div class="ini-meta">Consumer API migration Java → GraphQL Subgraph · AWS modernization &nbsp;·&nbsp; Projects: TUPN</div>
+        </div>
+      </div>
+      <div class="ini-stats">
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--green)">4</div>
+          <div class="ini-stat-lbl">Done</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:#9ca3af">1</div>
+          <div class="ini-stat-lbl">Canceled</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--navy)">5</div>
+          <div class="ini-stat-lbl">Total</div>
+        </div>
+      </div>
+    </div>
+    <div class="ini-progress-wrap">
+      <div class="progress-info">
+        <span><strong>80%</strong> complete (4 of 5 milestones · 1 canceled)</span>
+        <span style="color:var(--green);font-weight:600">✓ All active milestones delivered</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:80%;background:linear-gradient(to right,var(--green),#4ade80)"></div></div>
+    </div>
+    <table class="milestone-table">
+      <thead>
+        <tr>
+          <th style="width:100px">Jira</th>
+          <th>Milestone</th>
+          <th>Status</th>
+          <th>Est. Comp Date</th>
+          <th>Actual / Resolved</th>
+          <th style="text-align:center">PM Metric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-425" target="_blank">↗ TUPN-425</a></td>
+          <td>
+            <div class="milestone-name">RCS Microservices — Consumer APIs Phase 2</div>
+            <div class="milestone-desc">fetch-pricerange, create-rdc-lead, get-matched-proposals, rdc-auth, aml APIs</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Sep 30, 2025</td>
+          <td class="date-cell">Sep 30, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (0d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-625" target="_blank">↗ TUPN-625</a></td>
+          <td>
+            <div class="milestone-name">RCS Microservices — Consumer APIs Phase 3</div>
+            <div class="milestone-desc">automatch-agents, validateAddress, realtyTracEstimate, submitRequestDirect APIs</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Dec 31, 2025</td>
+          <td class="date-cell">Jan 6, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (+4d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-726" target="_blank">↗ TUPN-726</a></td>
+          <td>
+            <div class="milestone-name">RCS Microservices — Consumer APIs Phase 4</div>
+            <div class="milestone-desc">Additional APIs TBC — migrated &amp; resolved in Jira</div>
+          </td>
+          <td><span class="badge badge-canceled"><span class="badge-dot"></span>Canceled</span></td>
+          <td class="date-cell">Mar 31, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-679" target="_blank">↗ TUPN-679</a></td>
+          <td>
+            <div class="milestone-name">Migration from Vault to AWS Secrets Manager</div>
+            <div class="milestone-desc">Secrets management modernization</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Dec 19, 2025</td>
+          <td class="date-cell">Dec 12, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-early">−5d Early</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-706" target="_blank">↗ TUPN-706</a></td>
+          <td>
+            <div class="milestone-name">Reach AppID Tag Coverage Across AWS Scope</div>
+            <div class="milestone-desc">Full AWS AppID tagging compliance</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Oct 30, 2025</td>
+          <td class="date-cell">Oct 30, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (0d)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ──────────────────────────────────────────────────
+       INITIATIVE 4: Host RCS on rdc-web-island Architecture
+  ──────────────────────────────────────────────────────── -->
+  <div class="initiative-card">
+    <div class="initiative-header">
+      <div class="ini-left">
+        <div class="ini-icon amber">🏗️</div>
+        <div>
+          <div style="margin-bottom:4px">
+            <span class="ini-ini-tag">INI-1013</span>
+          </div>
+          <div class="ini-name">Host Real Choice Selling on rdc-web-island Architecture</div>
+          <div class="ini-meta">Platform modernization phases · UpNest &amp; RCS migration &nbsp;·&nbsp; Projects: TCWP, TUPN</div>
+        </div>
+      </div>
+      <div class="ini-stats">
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--green)">2</div>
+          <div class="ini-stat-lbl">Done</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:#9ca3af">4</div>
+          <div class="ini-stat-lbl">Canceled</div>
+        </div>
+        <div class="ini-stat">
+          <div class="ini-stat-val" style="color:var(--navy)">6</div>
+          <div class="ini-stat-lbl">Total</div>
+        </div>
+      </div>
+    </div>
+    <div class="ini-progress-wrap">
+      <div class="progress-info">
+        <span><strong>33%</strong> complete (2 of 6 milestones · 4 canceled — scope change)</span>
+        <span style="color:var(--amber);font-weight:600">⚠ Phases 3–6 canceled due to scope reprioritization</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:33%;background:linear-gradient(to right,var(--green),#4ade80)"></div></div>
+    </div>
+    <table class="milestone-table">
+      <thead>
+        <tr>
+          <th style="width:100px">Jira</th>
+          <th>Milestone</th>
+          <th>Status</th>
+          <th>Est. Comp Date</th>
+          <th>Actual / Resolved</th>
+          <th style="text-align:center">PM Metric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1090" target="_blank">↗ TCWP-1090</a></td>
+          <td>
+            <div class="milestone-name">Phase 1 — RCS: Architectural Foundations</div>
+            <div class="milestone-desc">Island skeleton setup · Core UI library development</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Nov 5, 2025</td>
+          <td class="date-cell">Nov 7, 2025</td>
+          <td style="text-align:center"><span class="metric-chip metric-on">On Time (+2d)</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TUPN-798" target="_blank">↗ TUPN-798</a></td>
+          <td>
+            <div class="milestone-name">Phase 2 — RCS Platform Modernization</div>
+            <div class="milestone-desc">Home Value Estimator · FAQ pages</div>
+          </td>
+          <td><span class="badge badge-done"><span class="badge-dot"></span>Done</span></td>
+          <td class="date-cell">Dec 31, 2025</td>
+          <td class="date-cell">Feb 10, 2026</td>
+          <td style="text-align:center"><span class="metric-chip metric-late">+6d Late</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1508" target="_blank">↗ TCWP-1508</a></td>
+          <td>
+            <div class="milestone-name">Phase 3 — RCS Platform Modernization</div>
+            <div class="milestone-desc">Proposal List Page · Proposal Details page</div>
+          </td>
+          <td><span class="badge badge-canceled"><span class="badge-dot"></span>Canceled</span></td>
+          <td class="date-cell muted">Feb 27, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1099" target="_blank">↗ TCWP-1099</a></td>
+          <td>
+            <div class="milestone-name">Phase 4 — UpNest Platform Modernization</div>
+            <div class="milestone-desc">Pages TBC</div>
+          </td>
+          <td><span class="badge badge-canceled"><span class="badge-dot"></span>Canceled</span></td>
+          <td class="date-cell muted">May 26, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1509" target="_blank">↗ TCWP-1509</a></td>
+          <td>
+            <div class="milestone-name">Phase 5 — UpNest Platform Modernization</div>
+            <div class="milestone-desc">Pages TBC</div>
+          </td>
+          <td><span class="badge badge-canceled"><span class="badge-dot"></span>Canceled</span></td>
+          <td class="date-cell muted">Feb 25, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+        <tr>
+          <td><a class="jira-link" href="https://moveinc.atlassian.net/browse/TCWP-1510" target="_blank">↗ TCWP-1510</a></td>
+          <td>
+            <div class="milestone-name">Phase 6 — Sunset Legacy UpNest / RCS Pages</div>
+            <div class="milestone-desc">All migrated legacy pages</div>
+          </td>
+          <td><span class="badge badge-canceled"><span class="badge-dot"></span>Canceled</span></td>
+          <td class="date-cell muted">Jul 31, 2026</td>
+          <td class="date-cell muted">—</td>
+          <td style="text-align:center"><span class="metric-chip metric-na">N/A</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ FOOTER -->
+  <div class="report-footer">
+    <div class="footer-source">
+      <div class="footer-dot"></div>
+      <span>Auto-generated from Jira · <strong style="color:var(--text)">TCWP Board #1158</strong> &amp; <strong style="color:var(--text)">TUPN Board #1157</strong> · moveinc.atlassian.net</span>
+    </div>
+    <div>
+      <span style="margin-right:16px">PM Metric: on time = ±20 business days</span>
+      <span style="color:var(--muted)">Confidential · Internal Use Only</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Set generated date
+  const d = new Date();
+  document.getElementById('gen-date').textContent =
+    d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) +
+    ' · ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+</script>
+</body>
+</html>
